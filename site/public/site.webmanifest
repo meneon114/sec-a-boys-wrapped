@@ -1,0 +1,14 @@
+{
+  "name": "CSE SEC A: BOYS Wrapped 2026",
+  "short_name": "SEC A BOYS",
+  "description": "RUET CSE 23, Section A Boys GC: a year of unfiltered chaos, told as a story.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0b0b",
+  "theme_color": "#0b0b0b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

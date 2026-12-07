@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  /* ?size=512&shape=full|round  full = full-bleed square (PWA, apple-touch); round = rounded tile on transparent (favicon) */
+  body { width: var(--s); height: var(--s); }
+  .tile { position: absolute; inset: 0; background: var(--lime); overflow: hidden; }
+  .round .tile { inset: 3%; border-radius: 22%; border: calc(var(--s) * .045) solid var(--ink); }
+  .chip { position: absolute; width: 30%; height: 30%; right: -6%; top: -6%; background: var(--pink); border-radius: 22%; rotate: 14deg; border: calc(var(--s) * .035) solid var(--ink); }
+  .dot { position: absolute; width: 16%; height: 16%; right: 6%; top: 31%; background: var(--cobalt); border-radius: 38%; rotate: -10deg; border: calc(var(--s) * .03) solid var(--ink); }
+  .a { position: absolute; left: 50%; top: 54%; translate: -52% -50%; font-size: calc(var(--s) * .74); color: var(--ink);
+       text-shadow: calc(var(--s) * .035) calc(var(--s) * .035) 0 var(--pink); }
+  .round .a { font-size: calc(var(--s) * .66); top: 55%; }
+  .small .chip, .small .dot, .mid .chip, .mid .dot { display: none; }
+  .mid .a { top: 56%; font-size: calc(var(--s) * .7); }
+  .small .a { text-shadow: none; font-size: calc(var(--s) * .72); top: 56%; }
+</style></head>
+<body><div class="tile"><div class="chip"></div><div class="dot"></div><div class="a display">A</div></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const s = +(q.get("size") || 512);
+  document.documentElement.style.setProperty("--s", s + "px");
+  document.body.className = (q.get("shape") || "full") + (s <= 32 ? " small" : s <= 96 ? " mid" : "");
+</script></body></html>

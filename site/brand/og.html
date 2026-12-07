@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  body { width: 1200px; height: 630px; background: var(--ink); color: var(--paper); position: relative; overflow: hidden; }
+  .left { position: absolute; left: 72px; top: 70px; bottom: 64px; width: 640px; display: flex; flex-direction: column; }
+  .kick { display: flex; align-items: center; gap: 12px; font-size: 20px; color: var(--paper); opacity: .85; }
+  .kick i { width: 18px; height: 18px; border-radius: 4px; background: var(--paper); }
+  h1 { margin-top: 34px; font-size: 116px; color: var(--lime); }
+  h1 span { display: block; color: var(--paper); }
+  .sub { margin-top: auto; font-family: "Rethink"; font-size: 34px; line-height: 1.2; max-width: 560px; }
+  .pills { display: flex; gap: 10px; margin-top: 22px; }
+  .pill { border: 2px solid rgba(246,244,238,.5); border-radius: 999px; padding: 8px 16px; font-size: 16px; }
+  .pill.on { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+  /* the card feed from the last slide: three poster cards, the middle one up front */
+  .feed { position: absolute; right: 70px; top: -40px; width: 330px; height: 710px; }
+  .card { position: absolute; left: 0; width: 330px; height: 470px; border-radius: 22px; padding: 26px 24px; color: var(--ink); overflow: hidden; }
+  .card .lab { font-size: 13px; display: flex; justify-content: space-between; }
+  .card .nm { margin-top: 30px; font-size: 64px; }
+  .card .tag { display: inline-block; margin-top: 14px; background: var(--ink); color: var(--lime); padding: 7px 12px; border-radius: 8px; font-size: 13px; rotate: -3deg; }
+  .card .rows { position: absolute; left: 24px; right: 24px; bottom: 28px; }
+  .card .row { border-top: 3px solid currentColor; padding: 10px 0 8px; display: flex; align-items: baseline; gap: 12px; }
+  .card .row b { font-size: 44px; } .card .row span { font-size: 12px; }
+  .card .sq { position: absolute; right: -18px; top: 190px; width: 96px; height: 96px; border-radius: 18px; background: var(--pink); border: 4px solid var(--ink); rotate: -8deg; box-shadow: 6px 6px 0 var(--ink); }
+  .card .ci { position: absolute; right: 52px; top: 270px; width: 58px; height: 58px; border-radius: 40%; background: var(--cobalt); border: 4px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+  .c1 { top: -300px; background: var(--cobalt); color: var(--paper); scale: .86; transform-origin: 50% 100%; }
+  .c3 { top: 560px; background: var(--pink); scale: .86; transform-origin: 50% 0; }
+  .c2 { top: 120px; background: var(--lime); box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  .c1 .tag { background: var(--lime); color: var(--ink); }
+</style></head>
+<body>
+  <div class="left">
+    <div class="kick mono"><i></i>RUET CSE 23 · SEC A BOYS</div>
+    <h1 class="display">BOYS<span>Wrapped</span></h1>
+    <p class="sub">A year of the boys group chat, completely unfiltered. Find your card.</p>
+    <div class="pills mono"><span class="pill on">2026</span><span class="pill">The story</span><span class="pill">Your card</span></div>
+  </div>
+  <div class="feed">
+    <div class="card c1"><div class="rows"><div class="row"></div><div class="row"></div></div></div>
+    <div class="card c2">
+      <div class="lab mono"><span>SEC A BOYS · 2026</span><span>#34</span></div>
+      <div class="nm display">You</div>
+      <div class="tag mono">The main character</div>
+      <div class="sq"></div><div class="ci"></div>
+      <div class="rows">
+        <div class="row"><b class="display">3,208</b><span class="mono">messages</span></div>
+        <div class="row"><b class="display">47</b><span class="mono">boys</span></div>
+      </div>
+    </div>
+    <div class="card c3"><div class="lab mono"><span>SEC A BOYS · 2026</span><span>#48</span></div><div class="nm display">Next</div></div>
+  </div>
+</body></html>

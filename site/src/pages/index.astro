@@ -1,0 +1,49 @@
+---
+import App from "../App";
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource/rethink-sans/500.css";
+import "@fontsource/rethink-sans/600.css";
+import "@fontsource/rethink-sans/700.css";
+import "@fontsource/jetbrains-mono/700.css";
+import "@fontsource-variable/noto-sans-bengali/index.css";
+import "../styles.css";
+
+// <base> makes the app's relative URLs (data/site.json, media/...) work under any BASE_PATH.
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+// Link previews need absolute URLs. Set SITE_URL (e.g. https://user.github.io) when building for
+// the web; without it the tags fall back to paths relative to the page.
+const origin = Astro.site ? new URL(base, Astro.site).href : base;
+const title = "CSE SEC A: BOYS Wrapped 2026";
+const desc = "RUET CSE 23, Section A Boys GC: a year of unfiltered chaos, told as a story. Find your card.";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f1e8" />
+    <meta name="robots" content="noindex" />
+    <base href={base} />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={origin} />
+    <meta property="og:image" content={`${origin}og.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CSE SEC A: BOYS Wrapped 2026: a lime share card for RUET CSE 23, Section A Boys, on black" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={`${origin}og.png`} />
+  </head>
+  <body>
+    <div id="root"><App client:only="react" /></div>
+  </body>
+</html>

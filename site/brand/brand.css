@@ -1,0 +1,8 @@
+@font-face { font-family: "Archivo V"; src: url("../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: "Rethink"; src: url("../node_modules/@fontsource/rethink-sans/files/rethink-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "JB Mono"; src: url("../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+:root { --ink: #0b0b0b; --paper: #f6f4ee; --lime: #d4ff3f; --pink: #ff4fb0; --cobalt: #2e3bff; --tang: #ff6a1f; }
+* { margin: 0; box-sizing: border-box; }
+html, body { background: transparent; }
+.display { font-family: "Archivo V"; font-weight: 900; font-stretch: 125%; font-variation-settings: "wdth" 125; letter-spacing: -0.05em; line-height: .9; }
+.mono { font-family: "JB Mono"; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }

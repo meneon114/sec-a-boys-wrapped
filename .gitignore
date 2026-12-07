@@ -1,0 +1,12 @@
+/data/
+node_modules/
+.venv/
+__pycache__/
+.env
+site/node_modules/
+site/dist/
+*.tsbuildinfo
+site/.astro/
+site/dist-*/
+open-messenger.bat
+preview-site.bat
