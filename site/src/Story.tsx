@@ -166,29 +166,29 @@ export function Story({ site, initialRoll, initialSlide }: { site: Site; initial
   // letting go past a quarter of the width (or with a flick) moves on; otherwise it springs back.
   const frameRef = useRef<HTMLDivElement>(null);
   const curRef = useRef<HTMLDivElement>(null);
-  const down = useRef<{ t: number; x: number; y: number; dx: number; drag: boolean; side: boolean } | null>(null);
+  const down = useRef<{ id: number; t: number; x: number; y: number; dx: number; drag: boolean; side: boolean } | null>(null);
   const settle = () => {
     const el = curRef.current;
     if (el) { el.style.transition = "transform .32s var(--ease)"; el.style.transform = ""; }
     if (frameRef.current) frameRef.current.style.background = slide.bg;
   };
   const onDown = (e: React.PointerEvent) => {
-    const el = e.target as HTMLElement;
+    const el = e.target as Element;
     // An area marked data-swipe-x keeps its taps and up/down drags but hands sideways swipes to the story.
     // (The nearest marked area decides, so a no-nav overlay inside one keeps all its gestures.)
-    const side = !!el.closest("[data-no-nav]")?.hasAttribute("data-swipe-x");
-    if ((!side && el.closest("[data-no-nav], button, a, input, video, label")) || !e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
-    down.current = { t: performance.now(), x: e.clientX, y: e.clientY, dx: 0, drag: false, side };
+    const side = !!el.closest?.("[data-no-nav]")?.hasAttribute("data-swipe-x");
+    if ((!side && el.closest?.("[data-no-nav], button, a, input, video, label")) || !e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
+    down.current = { id: e.pointerId, t: performance.now(), x: e.clientX, y: e.clientY, dx: 0, drag: false, side };
     if (!side) setPressHold(true);
   };
   const onMove = (e: React.PointerEvent) => {
     const d = down.current;
-    if (!d) return;
+    if (!d || e.pointerId !== d.id) return;
     const dx = e.clientX - d.x, dy = e.clientY - d.y;
     if (!d.drag) {
       if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
         d.drag = true;
-        e.currentTarget.setPointerCapture(e.pointerId);
+        try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
       } else {
         // Up/down inside a swipe-x area belongs to that area for the rest of the gesture.
         if (d.side && Math.abs(dy) > 10) down.current = null;
@@ -206,9 +206,9 @@ export function Story({ site, initialRoll, initialSlide }: { site: Site; initial
   };
   const onUp = (e: React.PointerEvent) => {
     const d = down.current;
+    if (!d || e.pointerId !== d.id) return;
     down.current = null;
     setPressHold(false);
-    if (!d) return;
     const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
     if (d.drag) {
       const speed = d.dx / Math.max(1, performance.now() - d.t); // px per ms
@@ -237,7 +237,7 @@ export function Story({ site, initialRoll, initialSlide }: { site: Site; initial
     <div className="stage">
       <button className="navbtn" style={{ left: "calc(50% - 195px - 84px)" }} onClick={back} disabled={idx === 0} aria-label="Previous slide"><Arrow dir="left" size={22} /></button>
       <div ref={frameRef} className="frame" style={{ background: slide.bg, color: fg }} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp}
-        onPointerCancel={() => { if (down.current?.drag) settle(); down.current = null; setPressHold(false); }}
+        onPointerCancel={(e) => { if (!down.current || e.pointerId !== down.current.id) return; if (down.current.drag) settle(); down.current = null; setPressHold(false); }}
         onContextMenu={(e) => { if (!(e.target as Element).closest?.(".lightbox")) e.preventDefault(); }}
         role="region" aria-roledescription="story" aria-label={`Slide ${idx + 1} of ${slides.length}`}>
         {/* The old slide, kept (same key, so the same elements) while it slides out. */}

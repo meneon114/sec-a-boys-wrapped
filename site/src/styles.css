@@ -17,6 +17,9 @@
 }
 * { box-sizing: border-box; }
 html, body, #root { margin: 0; height: 100%; }
+/* Astro gives <astro-island> display: contents, which makes iOS WebKit drop React's delegated
+   pointer events on the island root (facebook/react#29890), breaking story skip and quiz taps. */
+#root > astro-island { display: block; min-height: 100%; }
 body { background: var(--paper); color: var(--ink); font-family: var(--text); -webkit-font-smoothing: antialiased; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
