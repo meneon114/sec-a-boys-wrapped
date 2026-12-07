@@ -263,17 +263,33 @@ function Wave({ s, c }: { s: Site; c: Ctx }) {
 function MetaAiCount({ s }: { s: Site }) {
   const on = useReveal();
   const r = s.group.meta_ai;
+  const is67 = r.count === 67;
+  const [rock, setRock] = useState(false);
+  useEffect(() => {
+    if (!on || !is67) return;
+    const t = window.setTimeout(() => setRock(true), 1250);
+    return () => window.clearTimeout(t);
+  }, [on, is67]);
   return (
-    <>
-      <Swap on={on} className="body h" style={{ marginTop: 10 }} a={"Meta AI joined the boys GC to help."} b={"The boys immediately tried to break it."} />
+    <div className={`ss-stage${rock ? " rock" : ""}`}>
+      <Swap on={on} className="body h" a={"Meta AI joined the boys GC to help."} b={"The boys immediately tried to break it."} />
       <div className={on ? "on" : ""}>
         <R i={1} className="display" style={{ fontSize: "11.5cqw", marginTop: 14 }}>@Meta AI dragged in</R>
-        <R i={2} className="display" style={{ fontSize: "40cqw", color: C.lime, lineHeight: 0.84 }}><CountUp to={r.count} start={on} ms={1400} /></R>
+        <R i={2} className="display" style={{ fontSize: "40cqw", color: C.lime, lineHeight: 0.84 }}>
+          {rock ? (
+            <span className="ss-num" aria-label="67">
+              <span className="ss-d ss-6">6</span>
+              <span className="ss-d ss-7">7</span>
+            </span>
+          ) : (
+            <CountUp to={r.count} start={on} ms={1250} />
+          )}
+        </R>
         <R i={3} className="display" style={{ fontSize: "13cqw" }}>times.</R>
         <R i={4} className="body h2" style={{ marginTop: 12 }}>Started with a crown. Ended with an NDA and a confession.</R>
       </div>
       <div className="grow" />
-    </>
+    </div>
   );
 }
 
