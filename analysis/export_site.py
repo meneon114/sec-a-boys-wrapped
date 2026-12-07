@@ -488,11 +488,13 @@ group["meta_ai"] = {
     "stream": meta_stream,
 }
 
-# Swipeable Carousel Hall of Fame (15 cards; C6/C7/C8 removed, user picks added incl. M20+M21 duo frame)
+# Swipeable Carousel Hall of Fame (17 cards)
 LARP_CARDS = [
     ("cVkdZmBZdi", []),            # C1 Raiyan: ছোটবেলা থেকেই আমি বিএনপি...
     ("guTq7bGXew", ["guUXyeQNoN"]),# M20 + M21 (same frame): NEON "7 mash er pregnant" + Kaif "Ask abir"
     ("dPjI2naf6L", []),            # M9 Palash: Tu mujhse pyar karti hain ya nahi 🥀 (↩ Utsho photo)
+    ("cBZINTryqY", []),            # M36 Mahin: এজন্যই তোরে তোর সিনিয়র বলে ম্যানারলেস... (↩ ARS Arafat: গার্লফ্রেন্ড ব্যাকআপ)
+    ("b4Qhl8otrw", []),            # শহীদ নোমান আল সাবিত হল (↩ Sabid: Modir kane gele ami shesh🤲)
     ("fhXYRuz_t6", []),            # M10 Siam: Cr class cancel na kore bar e furti korte geche @everyone
     ("gqkNIgtQ_J", []),            # C2 Atik: Jail theke text korteci sala..
     ("dOe-NtSxqf", []),            # M16 Palash: E bhai eto haha disos ken bhai? Juta toh eram e hoy (↩ Shawal)
