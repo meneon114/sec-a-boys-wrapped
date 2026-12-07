@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { MotionConfig, motion, useInView, type Variants } from "motion/react";
 import type { Person, Site } from "./data";
 import { MONTHS, MONTHS_LONG, fmt, hourLabel, nav, speedLabel } from "./data";
-import { AiNotice } from "./AiNotice";
 import { CardStudio, rankLine } from "./Card";
 import { Logo } from "./Landing";
 import { Arrow, Avatar, Bubble, CountUp, FitText } from "./ui";
@@ -247,8 +246,6 @@ export function MePage({ site, roll }: { site: Site; roll: string }) {
   return (
     <MotionConfig reducedMotion="user">
       <div className="page me-page">
-        {/* Roll 48 (Utsho) is "RUET er Choto Don". */}
-        {p.roll === "2303048" && <AiNotice name={p.name} />}
         {/* Sticky chrome, like the story's: back, title, replay, and one dash per chapter. */}
         <div className="me-top">
           <div className="me-bar">
