@@ -36,7 +36,7 @@ Don't use the `|` character inside a cell.
 | 2303032 | Digonto    | The Ghost                | Zero messages, 17 hearts. Peacefully dodging every allegation.      |
 | 2303033 | Araf       | The Faculty              | 15 messages, 60 reactions. Speaks only during office hours.         |
 | 2303034 | NEON       | Meta AI's Nightmare      | 542 msgs, 542 laughs, impersonated Utsho twice to prove he's gay.   |
-| 2303035 | Mahin      | The Chudlamo Guy         | Mannerless, eve-teaser, snake. Executed in one single sentence.     |
+| 2303035 | Mahin      | The Chudlamo Guy         | Self-engineered the exam form, almost caused the CR to lose his job. |
 | 2303036 | Mehedi     | The Classified Guy       | 8 messages all year. Operating strictly off the grid.               |
 | 2303037 | Rayhan     | The Minimalist           | 12 messages, mostly "In". Zero wasted characters.                   |
 | 2303038 | Arafat     | Hujur                    | Drops Shawwal reminders and "Group 10" and still farms 11 reacts.   |
